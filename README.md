@@ -12,7 +12,7 @@ reads are recorded with anchored-chain provenance.
 ## Install
 
 ```sh
-npm install @bounded-systems/slack
+bunx jsr add @bounded-systems/slack
 ```
 
 Brings its capability dependencies along: `anchored-chain` (+ the Bun-only
