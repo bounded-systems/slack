@@ -1,5 +1,12 @@
 # @bounded-systems/slack
 
+## 0.2.2
+
+### Patch Changes
+
+- fcc466b: Document the public API. Export the `PolicyDecision` and `SlsaResourceDescriptor` types, and re-export `PolicyRole` and `PolicyState` from `@bounded-systems/policy`.
+- 827e6cd: Pin `@bounded-systems/anchored-chain` and `@bounded-systems/anchored-chain-sqlite` to `^0.2.2`, `@bounded-systems/cas` to `^0.1.2` and `@bounded-systems/policy` to `^0.2.1`.
+
 ## 0.2.1
 
 ### Patch Changes
