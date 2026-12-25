@@ -16,7 +16,7 @@ bunx jsr add @bounded-systems/slack
 ```
 
 Brings its capability dependencies along: `anchored-chain` (+ the Bun-only
-SQLite store), `auth`, `cas`, `env`, `policy`, and `proc`. Runs on
+SQLite store), `cas`, and `policy`. Runs on
 [Bun](https://bun.sh).
 
 ## Usage
@@ -32,7 +32,7 @@ SQLite store), `auth`, `cas`, `env`, `policy`, and `proc`. Runs on
 - **Read-only and bounded.** A small, fixed set of read operations — no write
   surface — each gated by `@bounded-systems/policy`.
 - **Scoped credentials, provenance-tracked.** Credentials are minted per read
-  (`auth`) and reads are anchored (`anchored-chain` + store). An extractability
+  and reads are anchored (`anchored-chain` + store). An extractability
   test enforces the dependency set.
 
 ## License
