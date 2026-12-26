@@ -99,11 +99,16 @@ export function webApiSlackTransport(deps: WebApiTransportDeps = {}): SlackReadT
         throw new SlackReadError(`slack ${method} HTTP ${resp.status}`, "TRANSPORT_FAILED");
       }
 
-      const data = (await resp.json()) as {
+      let data: {
         ok?: boolean;
         error?: string;
         response_metadata?: { next_cursor?: string };
       };
+      try {
+        data = (await resp.json()) as typeof data;
+      } catch {
+        throw new SlackReadError(`slack ${method} returned a body that is not JSON`, "TRANSPORT_FAILED");
+      }
       if (data?.ok !== true) {
         const err = data?.error ?? "unknown";
         throw new SlackReadError(

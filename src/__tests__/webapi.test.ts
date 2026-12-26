@@ -139,4 +139,16 @@ describe("webApiSlackTransport", () => {
       code: "TRANSPORT_FAILED",
     });
   });
+
+  test("a 200 reply that is not JSON maps to TRANSPORT_FAILED", async () => {
+    const notJson = (async () =>
+      new Response("<html>gateway</html>", {
+        status: 200,
+        headers: { "content-type": "text/html" },
+      })) as unknown as typeof fetch;
+    const t = webApiSlackTransport({ fetch: notJson, baseUrl: "https://x/api" });
+    const p = t.call("users", {}, fakeKey({}));
+    await expect(p).rejects.toBeInstanceOf(SlackReadError);
+    await expect(p).rejects.toMatchObject({ code: "TRANSPORT_FAILED" });
+  });
 });
